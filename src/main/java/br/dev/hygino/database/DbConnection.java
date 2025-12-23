@@ -24,7 +24,7 @@ public final class DbConnection {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
             connection = DriverManager.getConnection(
-                    "jdbc:mysql://localhost:3306/" + dbName + "?useSSL=false&serverTimezone=UTC",
+                    "jdbc:mysql://localhost:3306/" + dbName + "?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true",
                     username,
                     password
             );
@@ -40,7 +40,7 @@ public final class DbConnection {
         try {
             if (connection == null || connection.isClosed()) {
                 connection = DriverManager.getConnection(
-                        "jdbc:mysql://localhost:3306/" + dbName + "?useSSL=false&serverTimezone=UTC",
+                        "jdbc:mysql://localhost:3306/" + dbName + "?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true",
                         username,
                         password
                 );
